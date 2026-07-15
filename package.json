@@ -1,0 +1,16 @@
+{
+  "name": "defi-alert-tool",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:worker": "pnpm --filter @defi-alert/worker dev",
+    "deploy:all": "node ./scripts/deploy-all.mjs",
+    "deploy:worker": "node ./scripts/deploy-worker.mjs",
+    "deploy:frontend": "node ./scripts/deploy-frontend.mjs",
+    "release": "node ./scripts/deploy-all.mjs",
+    "typecheck": "pnpm --filter @defi-alert/worker typecheck"
+  },
+  "devDependencies": {
+    "playwright": "1.48.0"
+  }
+}

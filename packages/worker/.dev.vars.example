@@ -1,0 +1,27 @@
+# Copy to `.dev.vars` for local development (`.dev.vars` is gitignored).
+# In production these are set via `wrangler secret put <NAME>`.
+
+# Optional: override the default public Base RPC (set in wrangler.toml [vars]).
+# BASE_RPC_URL=https://base-mainnet.g.alchemy.com/v2/your_alchemy_key
+
+# Telegram bot (instant alerts — Pro/Whale tiers only)
+TELEGRAM_BOT_TOKEN=your_bot_token_from_botfather
+
+# Slack incoming webhook (internal test/ops channel, optional)
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/T000/B000/XXXX
+
+# Resend (email — all tiers)
+RESEND_API_KEY=your_resend_api_key
+FROM_EMAIL=alerts@yourdomain.com
+
+# CoinGecko Pro (powers on-chain Base token price updates — required, not optional)
+COINGECKO_API_KEY=your_coingecko_pro_key
+
+# Optional: protects POST /api/cron/run when set.
+# CRON_SECRET=replace_with_a_long_random_string
+
+# Alchemy (PnL tracker — Phase 3)
+ALCHEMY_API_KEY=your_alchemy_key
+
+# Subscription contract on Base (Phase 2)
+SUBSCRIPTION_CONTRACT_ADDRESS=0x...

@@ -1,0 +1,42 @@
+name = "defi-alert-worker"
+main = "src/index.ts"
+compatibility_date = "2024-09-09"
+compatibility_flags = ["nodejs_compat"]
+
+# User data — accounts, wallets, positions, alerts, subscriptions
+[[d1_databases]]
+binding = "DB"
+database_name = "defi-alerts-db"
+database_id = "9a086a1d-3734-4b81-addb-1de85d606695"
+
+# Market/price data — tokens, prices, pools (separate DB so wallet-indexing
+# writes don't compete with price reads for D1 quota)
+[[d1_databases]]
+binding = "PRICE_DB"
+database_name = "prime-metrics-prices"
+database_id = "ebfd3512-1025-4850-8749-6d18394439f0"
+
+# Cron triggers:
+#   */5 * * * *  — wallet snapshot + alert engine, every 5 minutes
+#   10 0 * * *   — daily price update (104 tokens), once per day at 00:10 UTC,
+#                  after Binance's UTC daily candle has closed
+#   20 0 * * *   — wallet transaction indexer (token holdings + PnL), once per
+#                  day at 00:20 UTC, after prices are fresh for the day
+[triggers]
+crons = ["*/5 * * * *", "10 0 * * *", "20 0 * * *"]
+
+# Non-secret vars. Secrets are set via: wrangler secret put SECRET_NAME
+# Do NOT put secrets in this file.
+# RPC URLs listed here are public fallbacks only. Premium keys (Alchemy, Infura)
+# must be set as secrets: wrangler secret put ALCHEMY_BASE_RPC_URL
+[vars]
+# Base (8453)
+BASE_RPC_URL = "https://mainnet.base.org"
+# Ethereum mainnet (1) — set when chain goes active
+ETH_RPC_URL = "https://eth-rpc.publicnode.com"
+# Arbitrum One (42161) — set when chain goes active
+ARBITRUM_RPC_URL = "https://arb1.arbitrum.io/rpc"
+# Optimism (10) — set when chain goes active
+OPTIMISM_RPC_URL = "https://mainnet.optimism.io"
+# Polygon PoS (137) — set when chain goes active
+POLYGON_RPC_URL = "https://polygon-rpc.com"

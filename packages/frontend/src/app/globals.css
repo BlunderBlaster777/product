@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+Dark "Luminary" palette, promoted from the landing page (src/app/landing.css)
+to a global theme since the whole app now shares it. Keep these two in sync
+if either changes — landing.css references these same values.
+*/
+:root {
+  --background: #0d1117;
+  --foreground: #f0f2f5;
+
+  --app-bg-mid: #111520;
+  --app-bg-soft: #161b28;
+  --app-bg-deep: #080b10;
+
+  /* Cards: frosted glass over the deep navy — matches APY Atlas's rgba(255,255,255,0.04) card style */
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-solid: #141720;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-border-strong: rgba(255, 255, 255, 0.15);
+
+  --ivory: #f0f2f5;
+  --ivory-muted: #c8cdd8;
+  --slate-light: #8892a6;
+  --slate-warm: #545e72;
+  --silver: #a8b4c8;
+  --graphite: #1e2435;
+  --graphite-soft: #262a3f;
+
+  /* Gold accent — the APY Atlas warm gold used on charts and active states */
+  --gold: #c9a84c;
+  --gold-dim: rgba(201, 168, 76, 0.15);
+  --gold-glow: rgba(201, 168, 76, 0.25);
+
+  --base-deep: var(--background);
+  --base-mid: var(--app-bg-mid);
+  --base-soft: var(--app-bg-soft);
+  --silk-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-app-bg: var(--background);
+  --color-app-bg-mid: var(--app-bg-mid);
+  --color-app-bg-soft: var(--app-bg-soft);
+  --color-app-bg-deep: var(--app-bg-deep);
+
+  --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
+  --color-panel-border: var(--panel-border);
+  --color-panel-border-strong: var(--panel-border-strong);
+
+  --color-ivory: var(--ivory);
+  --color-ivory-muted: var(--ivory-muted);
+  --color-slate-light: var(--slate-light);
+  --color-slate-warm: var(--slate-warm);
+  --color-silver: var(--silver);
+  --color-graphite: var(--graphite);
+  --color-graphite-soft: var(--graphite-soft);
+
+  --color-gold: var(--gold);
+  --color-gold-dim: var(--gold-dim);
+  --color-gold-glow: var(--gold-glow);
+
+  --font-sans: var(--font-montserrat);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--silver);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--graphite-soft);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--slate-warm);
+}
